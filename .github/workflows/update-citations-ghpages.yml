@@ -1,25 +1,24 @@
 name: Update Scholar Citations (gh-pages)
 
-# Fetches Google Scholar stats and writes assets/json/citations.json directly on
-# the gh-pages branch (the static site actually served). The homepage reads that
-# JSON at runtime via assets/js/citations.js, so no Jekyll rebuild is required.
+# Fetches Google Scholar stats via SerpApi (google_scholar_author) and updates
+# assets/json/citations.json + the static fallback numbers in index.html
+# directly on the gh-pages branch. No Jekyll rebuild or third-party Python
+# dependencies required.
 #
-# NOTE: the scheduled run is DISABLED. Google Scholar only serves residential
-# IPs, so fetching from GitHub Actions fails (free proxies get blocked, and a
-# free-tier ScraperAPI key returns HTTP 503). Left as manual-only so it doesn't
-# fail on a cron and spam notifications. To re-enable automatic updates you need
-# a residential/premium proxy (e.g. a paid ScraperAPI plan), then uncomment the
-# schedule below. citations.json can also just be edited by hand.
+# Runs Mon/Wed/Fri (~13 requests/month, well within SerpApi's 250/month free tier).
+# Requires the SERPAPI_API_KEY repository secret.
 
 on:
-  # schedule:
-  #   - cron: "0 0 * * 1" # Monday
-  #   - cron: "0 0 * * 3" # Wednesday
-  #   - cron: "0 0 * * 5" # Friday
+  schedule:
+    - cron: "0 0 * * 1,3,5" # Mon / Wed / Fri 00:00 UTC (08:00 CST)
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: update-citations-ghpages
+  cancel-in-progress: false
 
 jobs:
   update-citations:
@@ -36,52 +35,20 @@ jobs:
         with:
           python-version: "3.13"
 
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          # Pin transitive deps to versions scholarly 1.7.11 was written against:
-          #  - free-proxy==1.0.2: get_proxy_list(self) has no `repeat` arg, so
-          #    scholarly's get_proxy_list(repeat=False) raises TypeError and is
-          #    caught by its except -> falls back to the no-arg call. free-proxy
-          #    >=1.1.0 made `repeat` positional, which breaks that fallback path.
-          #  - httpx[socks]<0.28: newer httpx breaks scholarly's fetches; the
-          #    socks extra is required because scholarly uses a SOCKS proxy.
-          pip install "scholarly" "free-proxy==1.0.2" "httpx[socks]<0.28"
-
-      - name: Save current citations.json hash
-        id: before
-        run: |
-          if [ -f assets/json/citations.json ]; then
-            echo "sha=$(sha256sum assets/json/citations.json | awk '{print $1}')" >> "$GITHUB_OUTPUT"
-          else
-            echo "sha=none" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Run citation update script
-        shell: bash
-        run: |
-          set +e
-          timeout 300 python bin/update_citations_json.py
-          status=$?
-          if [ $status -ne 0 ]; then
-            echo "::warning::Citation update failed (exit $status); existing JSON kept."
-          fi
-          set -e
-
-      - name: Save new citations.json hash
-        id: after
-        run: |
-          if [ -f assets/json/citations.json ]; then
-            echo "sha=$(sha256sum assets/json/citations.json | awk '{print $1}')" >> "$GITHUB_OUTPUT"
-          else
-            echo "sha=none" >> "$GITHUB_OUTPUT"
-          fi
+        env:
+          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
+        run: python3 bin/update_citations_json.py
 
       - name: Commit and push if changed
-        if: steps.before.outputs.sha != steps.after.outputs.sha
         run: |
-          git config --local user.email "actions@github.com"
-          git config --local user.name "GitHub Actions"
-          git add assets/json/citations.json
-          git commit -m "Update Google Scholar citations"
-          git push
+          if git diff --quiet -- assets/json/citations.json index.html; then
+            echo "No citation changes to commit."
+            exit 0
+          fi
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add assets/json/citations.json index.html
+          git commit -m "chore(scholar): auto-update citation metrics"
+          git pull --rebase origin gh-pages
+          git push origin gh-pages

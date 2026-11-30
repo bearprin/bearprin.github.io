@@ -1,39 +1,54 @@
 {
-  "h_index": 6,
+  "h_index": 7,
   "i10_index": 6,
   "papers": {
     "DqEP_nIAAAAJ:2osOgNQ5qMEC": {
-      "citations": 70,
+      "citations": 76,
       "title": "Laplacian2mesh: Laplacian-based mesh understanding",
       "year": "2023"
     },
     "DqEP_nIAAAAJ:9yKSN-GCB0IC": {
-      "citations": 56,
+      "citations": 65,
       "title": "Rfeps: Reconstructing feature-line equipped polygonal surface",
       "year": "2022"
     },
     "DqEP_nIAAAAJ:IjCSPb-OGe4C": {
-      "citations": 18,
+      "citations": 19,
       "title": "Aligning gradient and hessian for neural signed distance function",
       "year": "2023"
     },
     "DqEP_nIAAAAJ:Tyk-4Ss8FVUC": {
-      "citations": 6,
+      "citations": 7,
       "title": "A task-driven network for mesh classification and semantic part segmentation",
       "year": "2024"
     },
     "DqEP_nIAAAAJ:UeHWp8X0CEIC": {
-      "citations": 56,
+      "citations": 74,
       "title": "Neural-singular-hessian: Implicit neural representation of unoriented point clouds by enforcing singular hessian",
       "year": "2023"
     },
+    "DqEP_nIAAAAJ:W7OEmFMy1HYC": {
+      "citations": 5,
+      "title": "PureSample: Neural Materials Learned by Sampling Microgeometry",
+      "year": "2026"
+    },
+    "DqEP_nIAAAAJ:Y0pCki6q_DkC": {
+      "citations": 1,
+      "title": "HiMat: DiT‐based Ultra‐High Resolution SVBRDF Generation",
+      "year": "2026"
+    },
+    "DqEP_nIAAAAJ:YsMSGLbcyi4C": {
+      "citations": 0,
+      "title": "FabricGen: Microstructure-Aware Woven Fabric Generation",
+      "year": "2026"
+    },
     "DqEP_nIAAAAJ:d1gkVwhDpl0C": {
-      "citations": 48,
+      "citations": 57,
       "title": "Restricted delaunay triangulation for explicit surface reconstruction",
       "year": "2022"
     },
     "DqEP_nIAAAAJ:qjMakFHDy7sC": {
-      "citations": 44,
+      "citations": 58,
       "title": "Neural-IMLS: Self-supervised Implicit Moving Least-Squares Network for Surface Reconstruction",
       "year": "2023"
     },
@@ -43,6 +58,6 @@
       "year": "2023"
     }
   },
-  "total": 346,
-  "updated": "2026-08-26"
+  "total": 365,
+  "updated": "2026-11-30"
 }
