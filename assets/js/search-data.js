@@ -18,6 +18,9 @@ ninja.data = [{
           section: "News",},{id: "news-puresample-accepted-by-siggraph-2026-conference-track",
           title: 'PureSample accepted by SIGGRAPH 2026 (Conference Track).',
           description: "",
+          section: "News",},{id: "news-neuss-published-in-cgf-2026",
+          title: 'Neural Subsurface Scattering via Angular Distribution Priors published in Computer Graphics Forum (CGF).',
+          description: "",
           section: "News",},{
         id: 'social-email',
         title: 'email',
