@@ -3,7 +3,7 @@
   "i10_index": 6,
   "papers": {
     "DqEP_nIAAAAJ:2osOgNQ5qMEC": {
-      "citations": 76,
+      "citations": 78,
       "title": "Laplacian2mesh: Laplacian-based mesh understanding",
       "year": "2023"
     },
@@ -18,12 +18,12 @@
       "year": "2023"
     },
     "DqEP_nIAAAAJ:Tyk-4Ss8FVUC": {
-      "citations": 7,
+      "citations": 8,
       "title": "A task-driven network for mesh classification and semantic part segmentation",
       "year": "2024"
     },
     "DqEP_nIAAAAJ:UeHWp8X0CEIC": {
-      "citations": 74,
+      "citations": 75,
       "title": "Neural-singular-hessian: Implicit neural representation of unoriented point clouds by enforcing singular hessian",
       "year": "2023"
     },
@@ -48,7 +48,7 @@
       "year": "2022"
     },
     "DqEP_nIAAAAJ:qjMakFHDy7sC": {
-      "citations": 58,
+      "citations": 59,
       "title": "Neural-IMLS: Self-supervised Implicit Moving Least-Squares Network for Surface Reconstruction",
       "year": "2023"
     },
@@ -58,6 +58,6 @@
       "year": "2023"
     }
   },
-  "total": 365,
-  "updated": "2026-11-30"
+  "total": 370,
+  "updated": "2026-12-04"
 }
