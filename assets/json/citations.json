@@ -23,7 +23,7 @@
       "year": "2024"
     },
     "DqEP_nIAAAAJ:UeHWp8X0CEIC": {
-      "citations": 75,
+      "citations": 77,
       "title": "Neural-singular-hessian: Implicit neural representation of unoriented point clouds by enforcing singular hessian",
       "year": "2023"
     },
@@ -43,7 +43,7 @@
       "year": "2026"
     },
     "DqEP_nIAAAAJ:d1gkVwhDpl0C": {
-      "citations": 57,
+      "citations": 58,
       "title": "Restricted delaunay triangulation for explicit surface reconstruction",
       "year": "2022"
     },
@@ -58,6 +58,6 @@
       "year": "2023"
     }
   },
-  "total": 370,
-  "updated": "2026-12-04"
+  "total": 373,
+  "updated": "2026-12-07"
 }
