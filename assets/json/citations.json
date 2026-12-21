@@ -8,7 +8,7 @@
       "year": "2023"
     },
     "DqEP_nIAAAAJ:9yKSN-GCB0IC": {
-      "citations": 65,
+      "citations": 66,
       "title": "Rfeps: Reconstructing feature-line equipped polygonal surface",
       "year": "2022"
     },
@@ -23,7 +23,7 @@
       "year": "2024"
     },
     "DqEP_nIAAAAJ:UeHWp8X0CEIC": {
-      "citations": 77,
+      "citations": 78,
       "title": "Neural-singular-hessian: Implicit neural representation of unoriented point clouds by enforcing singular hessian",
       "year": "2023"
     },
@@ -58,6 +58,6 @@
       "year": "2023"
     }
   },
-  "total": 373,
-  "updated": "2026-12-07"
+  "total": 375,
+  "updated": "2026-12-21"
 }
