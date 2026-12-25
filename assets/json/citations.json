@@ -13,7 +13,7 @@
       "year": "2022"
     },
     "DqEP_nIAAAAJ:IjCSPb-OGe4C": {
-      "citations": 19,
+      "citations": 21,
       "title": "Aligning gradient and hessian for neural signed distance function",
       "year": "2023"
     },
@@ -23,7 +23,7 @@
       "year": "2024"
     },
     "DqEP_nIAAAAJ:UeHWp8X0CEIC": {
-      "citations": 78,
+      "citations": 80,
       "title": "Neural-singular-hessian: Implicit neural representation of unoriented point clouds by enforcing singular hessian",
       "year": "2023"
     },
@@ -48,7 +48,7 @@
       "year": "2022"
     },
     "DqEP_nIAAAAJ:qjMakFHDy7sC": {
-      "citations": 59,
+      "citations": 60,
       "title": "Neural-IMLS: Self-supervised Implicit Moving Least-Squares Network for Surface Reconstruction",
       "year": "2023"
     },
@@ -58,6 +58,6 @@
       "year": "2023"
     }
   },
-  "total": 375,
-  "updated": "2026-12-21"
+  "total": 380,
+  "updated": "2026-12-25"
 }
